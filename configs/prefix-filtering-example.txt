@@ -1,0 +1,17 @@
+!
+! Prefix filtering example
+! Placeholder prefixes only
+!
+
+ip prefix-list ISP-OWN-PREFIXES seq 10 permit <ISP-PUBLIC-PREFIX-1>/<PREFIX-LENGTH>
+ip prefix-list ISP-OWN-PREFIXES seq 20 permit <ISP-PUBLIC-PREFIX-2>/<PREFIX-LENGTH>
+
+ip prefix-list BOGON-PREFIXES seq 10 deny 0.0.0.0/8 le 32
+ip prefix-list BOGON-PREFIXES seq 20 deny 10.0.0.0/8 le 32
+ip prefix-list BOGON-PREFIXES seq 30 deny 127.0.0.0/8 le 32
+ip prefix-list BOGON-PREFIXES seq 40 deny 169.254.0.0/16 le 32
+ip prefix-list BOGON-PREFIXES seq 50 deny 172.16.0.0/12 le 32
+ip prefix-list BOGON-PREFIXES seq 60 deny 192.168.0.0/16 le 32
+ip prefix-list BOGON-PREFIXES seq 70 deny 224.0.0.0/4 le 32
+ip prefix-list BOGON-PREFIXES seq 80 deny 240.0.0.0/4 le 32
+ip prefix-list BOGON-PREFIXES seq 90 permit 0.0.0.0/0 le 32

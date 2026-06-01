@@ -1,0 +1,24 @@
+!
+! Route-map policy example
+! Local preference values are examples only.
+!
+
+route-map IXP-IN permit 10
+ description Prefer routes learned from NAP Africa IXP
+ set local-preference 200
+
+route-map TRANSIT-IN permit 10
+ description Accept upstream transit routes with lower preference
+ set local-preference 100
+
+route-map CACHE-IN permit 10
+ description Prefer local cache and CDN routes
+ set local-preference 250
+
+route-map IXP-OUT permit 10
+ description Advertise only authorised ISP-owned prefixes to IXP
+ match ip address prefix-list ISP-OWN-PREFIXES
+
+route-map TRANSIT-OUT permit 10
+ description Advertise authorised ISP-owned prefixes to upstream transit providers
+ match ip address prefix-list ISP-OWN-PREFIXES

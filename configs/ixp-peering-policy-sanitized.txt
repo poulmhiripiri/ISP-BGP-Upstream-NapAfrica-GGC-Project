@@ -1,0 +1,19 @@
+!
+! Sanitized NAP Africa IXP peering policy example
+!
+
+route-map NAP-AFRICA-IN deny 5
+ description Deny bogon and private prefixes
+ match ip address prefix-list BOGON-PREFIXES
+
+route-map NAP-AFRICA-IN permit 10
+ description Accept IXP-learned CDN and regional routes
+ set local-preference 200
+ set community <ISP-ASN>:200 additive
+
+route-map NAP-AFRICA-OUT permit 10
+ description Advertise ISP-owned prefixes only
+ match ip address prefix-list ISP-OWN-PREFIXES
+
+route-map NAP-AFRICA-OUT deny 100
+ description Deny all other advertisements

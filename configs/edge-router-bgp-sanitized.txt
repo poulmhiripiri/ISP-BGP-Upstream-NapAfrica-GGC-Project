@@ -1,0 +1,44 @@
+!
+! Sanitized ISP Edge Router BGP Configuration Example
+! All IP addresses, ASNs and provider names are placeholders.
+!
+
+router bgp <ISP-ASN>
+ bgp log-neighbor-changes
+ bgp bestpath as-path multipath-relax
+
+ !
+ ! Upstream Transit Provider 1
+ !
+ neighbor <UPSTREAM-1-IP> remote-as <UPSTREAM-1-ASN>
+ neighbor <UPSTREAM-1-IP> description TRANSIT-UPSTREAM-1
+ neighbor <UPSTREAM-1-IP> password <REMOVED>
+ neighbor <UPSTREAM-1-IP> soft-reconfiguration inbound
+ neighbor <UPSTREAM-1-IP> route-map TRANSIT-IN in
+ neighbor <UPSTREAM-1-IP> route-map TRANSIT-OUT out
+
+ !
+ ! Upstream Transit Provider 2
+ !
+ neighbor <UPSTREAM-2-IP> remote-as <UPSTREAM-2-ASN>
+ neighbor <UPSTREAM-2-IP> description TRANSIT-UPSTREAM-2
+ neighbor <UPSTREAM-2-IP> password <REMOVED>
+ neighbor <UPSTREAM-2-IP> soft-reconfiguration inbound
+ neighbor <UPSTREAM-2-IP> route-map TRANSIT-IN in
+ neighbor <UPSTREAM-2-IP> route-map TRANSIT-OUT out
+
+ !
+ ! NAP Africa IXP Route Server
+ !
+ neighbor <IXP-RS-IP> remote-as <IXP-ASN>
+ neighbor <IXP-RS-IP> description NAP-AFRICA-ROUTE-SERVER
+ neighbor <IXP-RS-IP> soft-reconfiguration inbound
+ neighbor <IXP-RS-IP> route-map IXP-IN in
+ neighbor <IXP-RS-IP> route-map IXP-OUT out
+
+ !
+ ! Advertised ISP Public Prefixes
+ !
+ network <ISP-PUBLIC-PREFIX-1> mask <MASK>
+ network <ISP-PUBLIC-PREFIX-2> mask <MASK>
+!

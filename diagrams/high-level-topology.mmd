@@ -1,0 +1,10 @@
+flowchart LR
+    Customers[ISP Customers] --> Access[Access and Aggregation Network]
+    Access --> Core[ISP Core Network]
+    Core --> Edge[ISP Edge BGP Routers]
+    Edge --> Transit1[Upstream Transit Provider 1]
+    Edge --> Transit2[Upstream Transit Provider 2]
+    Edge --> IXP[NAP Africa IXP]
+    IXP --> CDN[CDN and Regional Peers]
+    Core --> GGC[Google Global Cache]
+    GGC --> YouTube[YouTube and Google Content]

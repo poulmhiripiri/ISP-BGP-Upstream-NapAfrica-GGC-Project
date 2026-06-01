@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant Customer
+    participant ISP_Access as ISP Access Network
+    participant ISP_Core as ISP Core Network
+    participant GGC as Google Global Cache
+    participant Transit as Upstream Transit
+
+    Customer->>ISP_Access: Request YouTube content
+    ISP_Access->>ISP_Core: Forward traffic
+    ISP_Core->>GGC: Prefer local cache path
+    alt Cached content available
+        GGC-->>Customer: Serve content locally
+    else Content not cached
+        GGC->>Transit: Fetch content externally
+        GGC-->>Customer: Serve and cache content
+    end
