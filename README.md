@@ -21,7 +21,22 @@ The project covers:
 
 ## Business Problem
 
-The ISP had high dependency on international upstream transit providers for internet access. A significant percentage of customer traffic was destined for CDN platforms such as video streaming, search, software updates and other high-volume internet services.
+The ISP operated in Zimbabwe, where none of the three largest hyperscale cloud providers—Amazon Web Services (AWS), Microsoft Azure and Google Cloud—had a public cloud region. Although these providers have extensive global infrastructure, their African public-cloud region footprint was concentrated in South Africa. Consequently, much of the content and many cloud-hosted services requested by Zimbabwean users had to be reached across national borders and, where no closer peering or cache path existed, through paid international IP-transit links.
+
+This traffic included video and search content, cloud-hosted applications, software and operating-system updates, mobile application downloads, security signatures, web assets and other high-volume CDN-delivered objects. AWS, Azure and Google are important parts of this ecosystem, but the project does **not** rely on an unverified claim that they carry a fixed percentage such as 80% of all Internet content. Internet traffic composition changes over time and varies by ISP, market and measurement method.
+
+The underlying issue was therefore not simply “insufficient bandwidth.” It was a combination of:
+
+- No AWS, Azure or Google Cloud public region in Zimbabwe
+- Long geographic and network paths to external content sources
+- Limited local interconnection with major content and CDN networks
+- Dependence on paid upstream transit for traffic that could potentially be exchanged regionally
+- Repeated retrieval of popular Google and YouTube objects over upstream links
+- Higher latency and greater exposure to international-link congestion or failure
+
+![Global hyperscaler region-country coverage, highlighting Zimbabwe and South Africa](diagrams/hyperscaler-global-coverage.svg)
+
+> **Map scope:** The map is a portfolio-level comparison of countries with generally available public cloud regions for AWS, Azure and Google Cloud. It is not a map of every CDN point of presence, edge node or private data centre. Provider footprints change, so the official live infrastructure pages linked in [Sources and scope](#sources-and-scope) remain authoritative.
 
 This created several challenges:
 
@@ -31,6 +46,28 @@ This created several challenges:
 - Slower access to popular CDN-hosted services
 - Reduced customer experience for video streaming services
 - Limited local content optimisation
+
+## Why NAPAfrica Johannesburg and GGC Were Selected
+
+For a Zimbabwean ISP, Johannesburg was a practical regional interconnection hub because of its relative proximity, established cross-border connectivity and concentration of carriers, cloud networks, CDNs and content providers. NAPAfrica operates neutral IXPs in Johannesburg, Cape Town and Durban; this project used the Johannesburg peering location.
+
+The solution used two complementary mechanisms:
+
+1. **NAPAfrica Johannesburg peering:** BGP peering provided regional paths to participating networks and content providers, allowing eligible traffic to avoid more expensive or less efficient international-transit routes.
+2. **Google Global Cache (GGC):** Google cache servers hosted within the ISP network served eligible popular Google and YouTube content locally. Cache misses and non-cacheable traffic still followed the appropriate upstream or peering path.
+
+```mermaid
+flowchart LR
+    Users[Zimbabwe ISP users] --> Core[ISP core]
+    Core --> GGC[Local GGC cache]
+    Core --> JNB[NAPAfrica Johannesburg]
+    Core --> Transit[International IP transit]
+    GGC -->|Eligible cached Google content| Users
+    JNB --> Peers[Regional peers and CDNs]
+    Transit --> Internet[Global Internet]
+```
+
+This design did not eliminate upstream transit. Instead, it created a routing hierarchy in which locally cached content was served inside the network, suitable regional traffic was exchanged at NAPAfrica, and international transit remained available for all other destinations and as a resilient fallback path.
 
 ---
 
@@ -227,3 +264,14 @@ This repository contains a sanitized version of the project. The following infor
 - Exact traffic graphs
 
 This project is for educational and professional portfolio purposes only.
+
+---
+
+## Sources and Scope
+
+- [AWS Global Infrastructure](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/)
+- [Microsoft Azure Global Infrastructure](https://azure.microsoft.com/en-us/explore/global-infrastructure/geographies)
+- [Google Cloud Locations](https://cloud.google.com/about/locations)
+- [NAPAfrica](https://www.napafrica.net/)
+
+Cloud-region availability and provider terminology should be checked against these live sources. A public cloud **region** is different from an edge location, CDN cache, network point of presence or on-premises/private-cloud deployment.

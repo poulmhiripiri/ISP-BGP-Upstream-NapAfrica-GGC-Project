@@ -1,5 +1,11 @@
 # Technical Design
 
+## Regional Infrastructure Context
+
+The ISP originated customer traffic in Zimbabwe, where AWS, Microsoft Azure and Google Cloud did not operate public cloud regions. South Africa was the nearest major African concentration of public cloud regions, carrier-neutral data-centre capacity, CDNs and large peering communities. Johannesburg therefore provided a strategically useful regional interconnection point.
+
+This distinction is important: a cloud region, a CDN edge point, an Internet Exchange Point and an in-network cache are not interchangeable. The design combined them as complementary layers rather than treating any single component as a complete replacement for upstream Internet transit.
+
 ## 1. Background
 
 The ISP carried customer internet traffic through upstream transit providers. A significant portion of the traffic was destined for CDN platforms, especially video streaming and Google services.
